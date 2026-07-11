@@ -27,7 +27,6 @@ export const useCurrencyStore = create((set, get) => ({
   tickerError: null,
 
   async fetchTickerData() {
-    let todayStr = format(new Date(), 'yyyy-MM-dd');
     let pastDateStr = format(subDays(new Date(), 5), 'yyyy-MM-dd');
 
     set({ isTickerLoading: true, tickerError: null })
