@@ -33,7 +33,7 @@
 .ticker-content {
   display: flex;
   position: absolute;
-  animation: scroll-left 420s linear infinite;
+  animation: scroll-left 400s linear infinite;
   user-select: none;
 }
 
@@ -42,6 +42,22 @@
 }
 
 @keyframes scroll-left {
-  0% { transform: translateX(1%); }
+  0% { transform: translateX(0%); }
   100% { transform: translateX(-100%); }
+}
+
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-neutral-900);
+  box-shadow: 0 0 6px var(--color-neutral-900);
+  animation: pulse 2s ease-in-out infinite;
+  margin-right: 6px;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
 }
