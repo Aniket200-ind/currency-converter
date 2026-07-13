@@ -7,6 +7,8 @@ export const useCurrencyStore = create((set, get) => ({
   currencies: [],
   isLoading: false,
   error: null,
+
+  // Fetch all available currencies from the Frankfurter API
   async fetchCurrencies() {
     set({ isLoading: true, error: null })
     try {
@@ -22,10 +24,12 @@ export const useCurrencyStore = create((set, get) => ({
     }
   },
 
+
   tickerData: [],
   isTickerLoading: false,
   tickerError: null,
 
+  // Fetch ticker data for the last 5 days from the Frankfurter API
   async fetchTickerData() {
     let pastDateStr = format(subDays(new Date(), 5), 'yyyy-MM-dd');
 
@@ -67,6 +71,26 @@ export const useCurrencyStore = create((set, get) => ({
       set({ tickerData, isTickerLoading: false, tickerError: null });
     } catch (error) {
       set({ isTickerLoading: false, tickerError: error.message });
+    }
+  },
+
+  // Convert a currency amount to another currency using the Frankfurter API
+
+  rate: 0,
+  isConverting: false,
+  conversionError: null,
+  async convertCurrency(fromCurrency, toCurrency) {
+    set({ isConverting: true, conversionError: null });
+    try {
+      const response = await fetch(`https://api.frankfurter.dev/v2/rate/${fromCurrency}/${toCurrency}`);
+      if (!response.ok) {
+        set({ isConverting: false, error: 'Network response was not ok' });
+        return;
+      }
+      const data = await response.json();
+      set({ rate: data.rate, isConverting: false, conversionError: null });
+    } catch (error) {
+      set({ isConverting: false, conversionError: error.message });
     }
   }
 
