@@ -1,7 +1,8 @@
-//! src/store/useCurrencyStore.js 
+//! src/store/useCurrencyStore.js
 
-import { create } from 'zustand';
-import { format, subDays } from 'date-fns';
+import { create } from "zustand";
+import { format, subDays } from "date-fns";
+import { parseAmount } from "../lib/format";
 
 export const useCurrencyStore = create((set, get) => ({
   currencies: [],
@@ -10,11 +11,11 @@ export const useCurrencyStore = create((set, get) => ({
 
   // Fetch all available currencies from the Frankfurter API
   async fetchCurrencies() {
-    set({ isLoading: true, error: null })
+    set({ isLoading: true, error: null });
     try {
       const response = await fetch("https://api.frankfurter.dev/v2/currencies");
       if (!response.ok) {
-        set({ isLoading: false, error: 'Network response was not ok' });
+        set({ isLoading: false, error: "Network response was not ok" });
         return;
       }
       const data = await response.json();
@@ -24,36 +25,40 @@ export const useCurrencyStore = create((set, get) => ({
     }
   },
 
-
   tickerData: [],
   isTickerLoading: false,
   tickerError: null,
 
   // Fetch ticker data for the last 5 days from the Frankfurter API
   async fetchTickerData() {
-    let pastDateStr = format(subDays(new Date(), 5), 'yyyy-MM-dd');
+    let pastDateStr = format(subDays(new Date(), 5), "yyyy-MM-dd");
 
-    set({ isTickerLoading: true, tickerError: null })
+    set({ isTickerLoading: true, tickerError: null });
     try {
-      const response = await fetch(`https://api.frankfurter.dev/v2/rates?base=INR&from=${pastDateStr}`);
+      const response = await fetch(
+        `https://api.frankfurter.dev/v2/rates?base=INR&from=${pastDateStr}`,
+      );
       if (!response.ok) {
-        set({ isTickerLoading: false, tickerError: 'Network response for Ticker Data was not ok' });
+        set({
+          isTickerLoading: false,
+          tickerError: "Network response for Ticker Data was not ok",
+        });
         return;
       }
       const data = await response.json();
-      const uniqueDates = [...new Set(data.map(item => item.date))].sort();
+      const uniqueDates = [...new Set(data.map((item) => item.date))].sort();
       const latestDate = uniqueDates[uniqueDates.length - 1];
       const previousDate = uniqueDates[uniqueDates.length - 2];
 
-      const latestData = data.filter(item => item.date === latestDate);
-      const previousData = data.filter(item => item.date === previousDate);
+      const latestData = data.filter((item) => item.date === latestDate);
+      const previousData = data.filter((item) => item.date === previousDate);
 
       const previousRatesMap = {};
-      previousData.forEach(item => {
+      previousData.forEach((item) => {
         previousRatesMap[item.quote] = item.rate;
       });
 
-      const tickerData = latestData.map(item => {
+      const tickerData = latestData.map((item) => {
         const latestRate = item.rate;
         const previousRate = previousRatesMap[item.quote];
         const percentageChange = previousRate
@@ -62,11 +67,9 @@ export const useCurrencyStore = create((set, get) => ({
         return {
           code: item.quote,
           rate: latestRate,
-          change: percentageChange.toFixed(2)
+          change: percentageChange.toFixed(2),
         };
       });
-
-
 
       set({ tickerData, isTickerLoading: false, tickerError: null });
     } catch (error) {
@@ -77,23 +80,44 @@ export const useCurrencyStore = create((set, get) => ({
   // Convert a currency amount to another currency using the Frankfurter API
 
   rate: 0,
+  amount: "1000",
+  fromCurrency: "INR",
+  toCurrency: "USD",
+  receiveAmount: 0,
   isConverting: false,
   conversionError: null,
+
+  setAmount(value) {
+    const parsed = parseAmount(value);
+    const receiveAmount = Number.isFinite(parsed) ? parsed * get().rate : 0;
+    set({ amount: value, receiveAmount });
+  },
   async convertCurrency(fromCurrency, toCurrency) {
+    const from = fromCurrency || get().fromCurrency;
+    const to = toCurrency || get().toCurrency;
+
     set({ isConverting: true, conversionError: null });
     try {
-      const response = await fetch(`https://api.frankfurter.dev/v2/rate/${fromCurrency}/${toCurrency}`);
+      const response = await fetch(
+        `https://api.frankfurter.dev/v2/rate/${from}/${to}`,
+      );
       if (!response.ok) {
-        set({ isConverting: false, error: 'Network response was not ok' });
+        set({ isConverting: false, error: "Network response was not ok" });
         return;
       }
       const data = await response.json();
-      set({ rate: data.rate, isConverting: false, conversionError: null });
+      const rate = data.rate;
+      const receiveAmount = parseAmount(get().amount) * rate;
+      set({
+        rate,
+        receiveAmount,
+        fromCurrency,
+        toCurrency,
+        isConverting: false,
+        conversionError: null,
+      });
     } catch (error) {
       set({ isConverting: false, conversionError: error.message });
     }
-  }
-
+  },
 }));
-
-
