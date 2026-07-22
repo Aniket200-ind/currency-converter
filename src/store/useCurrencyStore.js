@@ -92,6 +92,14 @@ export const useCurrencyStore = create((set, get) => ({
     const receiveAmount = Number.isFinite(parsed) ? parsed * get().rate : 0;
     set({ amount: value, receiveAmount });
   },
+
+  swapCurrency() {
+    const newFrom = get().toCurrency;
+    const newTo = get().fromCurrency;
+    set({ fromCurrency: newFrom, toCurrency: newTo });
+    get().convertCurrency(newFrom, newTo);
+  },
+
   async convertCurrency(fromCurrency, toCurrency) {
     const from = fromCurrency || get().fromCurrency;
     const to = toCurrency || get().toCurrency;
@@ -111,8 +119,8 @@ export const useCurrencyStore = create((set, get) => ({
       set({
         rate,
         receiveAmount,
-        fromCurrency,
-        toCurrency,
+        fromCurrency: from,
+        toCurrency: to,
         isConverting: false,
         conversionError: null,
       });
