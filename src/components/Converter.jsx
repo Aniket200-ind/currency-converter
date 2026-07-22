@@ -1,14 +1,14 @@
 //! src/components/Converter.jsx
 import { useId, useState } from "react";
 import { useCurrencyStore } from "../store/useCurrencyStore";
-import { formatAmount, formatEditableAmount } from "../lib/format";
+import { formatAmount, formatEditableAmount, formatRate } from "../lib/format";
 
 export const Converter = () => {
   const sendId = useId();
   const receiveId = useId();
   const [editing, setEditing] = useState(false);
 
-  const { amount, receiveAmount, setAmount, swapCurrency } = useCurrencyStore();
+  const { amount, fromCurrency, toCurrency, receiveAmount, setAmount, swapCurrency, rate } = useCurrencyStore();
 
   const displayAmount =
     editing || !Number.isFinite(Number(amount))
@@ -41,9 +41,10 @@ export const Converter = () => {
           </Field>
           <button
             onClick={swapCurrency}
-            className="outline-none cursor-pointer bg-neutral-800 rounded-4xl p-4 border border-neutral-700/40 hover:border hover:border-accent-500 transition-transform duration-300 ease-in-out hover:rotate-180"
+            className="outline-none cursor-pointer bg-neutral-800 rounded-xl p-4 border border-neutral-700/40 hover:border hover:border-accent-500 transition-transform duration-200 ease-in-out hover:rotate-180 active:border-accent-500 active:rotate-180"
           >
-            <img src="/icon-exchange.svg" alt="exchange icon" />
+            <img src="/icon-exchange.svg" alt="exchange icon" className="hidden md:block"/>
+            <img src="/icon-exchange-vertical.svg" alt="exchange icon" className="md:hidden"/>
           </button>
           <Field label="Receive" htmlFor={receiveId}>
             <input
@@ -60,8 +61,9 @@ export const Converter = () => {
         </div>
         <div>
           <p className="text-neutral-500 text-[12px] py-5 px-1">
-            1 INR = 0.4544 USD
+            {`1 ${fromCurrency} = ${formatRate(rate)} ${toCurrency}`}
           </p>
+          {/* TODO: Favorite and log buttons */}
         </div>
       </section>
     </div>
@@ -71,7 +73,7 @@ export const Converter = () => {
 function Field({ label, htmlFor, children, className = "" }) {
   return (
     <div
-      className={`flex min-w-0 flex-col justify-end rounded-xl  bg-neutral-800 p-4 transition-colors focus-within:border-accent-500/60 hover:border-control-border focus-within:hover:border-accent/60  ${className}`}
+      className={`flex min-w-0 flex-col justify-end rounded-lg  bg-neutral-800 p-4 transition-colors focus-within:border-accent-500/60 hover:border-control-border focus-within:hover:border-accent/60  ${className}`}
     >
       <label
         htmlFor={htmlFor}
