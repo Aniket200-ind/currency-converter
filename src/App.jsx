@@ -20,7 +20,7 @@ function App() {
     <main className="bg-neutral-900 min-h-screen">
       <Header />
       <Ticker />
-      <div className="max-w-5xl mx-auto px-14 py-8 space-y-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-14 py-8 space-y-8">
         <Converter />
       </div>
     </main>
