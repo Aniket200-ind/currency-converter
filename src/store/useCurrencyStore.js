@@ -100,6 +100,16 @@ export const useCurrencyStore = create((set, get) => ({
     get().convertCurrency(newFrom, newTo);
   },
 
+  setFromCurrency(code){
+    set({ fromCurrency: code });
+    get().convertCurrency(code, get().toCurrency);
+  },
+
+  setToCurrency(code){
+    set({ toCurrency: code });
+    get().convertCurrency(get().fromCurrency, code);
+  },
+
   async convertCurrency(fromCurrency, toCurrency) {
     const from = fromCurrency || get().fromCurrency;
     const to = toCurrency || get().toCurrency;
