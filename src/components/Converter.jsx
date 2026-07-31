@@ -2,6 +2,7 @@
 import { useId, useState } from "react";
 import { useCurrencyStore } from "../store/useCurrencyStore";
 import { formatAmount, formatEditableAmount, formatRate } from "../lib/format";
+import { CurrencyPicker } from "./CurrencyPicker";
 
 export const Converter = () => {
   const sendId = useId();
@@ -26,6 +27,7 @@ export const Converter = () => {
       >
         <div className="flex flex-col sm:flex-row items-center gap-3">
           <Field label="Send" htmlFor={sendId}>
+            <CurrencyPicker type="from" />
             <input
               id={sendId}
               type="text"
