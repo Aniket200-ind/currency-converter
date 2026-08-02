@@ -1,51 +1,108 @@
 //! src/components/CurrencyPicker.jsx
 
-import { useMemo } from "react";
-import {
-    Combobox,
-    ComboboxContent,
-    ComboboxEmpty,
-    ComboboxGroup,
-    ComboboxInput,
-    ComboboxItem,
-    ComboboxLabel,
-    ComboboxList,
-    ComboboxSeparator,
-    ComboboxTrigger,
-    ComboboxValue,
-} from "./ui/combobox";
+import { useMemo, useState, useRef, useEffect } from "react";
+import { POPULAR_CURRENCY_CODES, FLAG_MAP } from "../constants/flag";
 import displayFlag from "../lib/currencyFlag";
-import { POPULAR_CURRENCY_CODES } from "../constants/flag";
 import { useCurrencyStore } from "../store/useCurrencyStore";
 
+export const CurrencyPicker = ({ type }) => {
+  const {
+    currencies,
+    fromCurrency,
+    toCurrency,
+    setFromCurrency,
+    setToCurrency,
+  } = useCurrencyStore();
 
-// Make sure to give user a toaster, when same currencies are selected on both side of inputs [User react-hot-toast library which is installed]
+  const [isOpen, setIsOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const containerRef = useRef(null);
+  const inputRef = useRef(null);
 
-export const CurrencyPicker = ({ type, currencies, selectedCurrency, onSelect }) => {
-    const { fromCurrency, setFromCurrency } = useCurrencyStore();
-
+  const selectedCurrency = type === "from" ? fromCurrency : toCurrency;
 
   const groups = useMemo(() => {
-    if (!currencies.length) return [];
+    if (!currencies || !currencies.length) return [];
 
-    const popularItems = currencies.filter(
-      (c) => POPULAR_CURRENCY_CODES.includes(c.iso_code)
+    const currenciesWithFlags = currencies.filter((c) => FLAG_MAP[c.iso_code]);
+
+    const filtered = search
+      ? currenciesWithFlags.filter(
+          (c) =>
+            c.iso_code.toLowerCase().includes(search.toLowerCase()) ||
+            c.name?.toLowerCase().includes(search.toLowerCase()),
+        )
+      : currenciesWithFlags;
+
+    const popularItems = filtered.filter((c) =>
+      POPULAR_CURRENCY_CODES.includes(c.iso_code),
     );
-    const otherItems = currencies.filter(
-      (c) => !POPULAR_CURRENCY_CODES.includes(c.iso_code)
+    const otherItems = filtered.filter(
+      (c) => !POPULAR_CURRENCY_CODES.includes(c.iso_code),
     );
 
-    return [
-      { label: "Popular", items: popularItems },
-      { label: "Other currencies", items: otherItems },
-    ];
-  }, [currencies]);
+    const result = [];
+    if (popularItems.length > 0) {
+      result.push({ label: "Popular", items: popularItems });
+    }
+    if (otherItems.length > 0) {
+      result.push({ label: "Other currencies", items: otherItems });
+    }
+    return result;
+  }, [currencies, search]);
+
+  const handleSelect = (code) => {
+    if (type === "from") {
+      setFromCurrency(code);
+    } else {
+      setToCurrency(code);
+    }
+    setIsOpen(false);
+    setSearch("");
+  };
+
+  // Close on outside click
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (containerRef.current && !containerRef.current.contains(e.target)) {
+        setIsOpen(false);
+        setSearch("");
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Focus input when opening
+  useEffect(() => {
+    if (isOpen && inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, [isOpen]);
+
+  // Close on Escape
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+        setSearch("");
+      }
+    };
+    if (isOpen) {
+      document.addEventListener("keydown", handleEscape);
+      return () => document.removeEventListener("keydown", handleEscape);
+    }
+  }, [isOpen]);
 
   return (
-    <Combobox value={selectedCurrency} onValueChange={onSelect}>
+    <div ref={containerRef} className="relative">
       {/* Trigger Button */}
-      <ComboboxTrigger className="flex items-center gap-2 px-3 py-2 bg-neutral-800 rounded-lg border border-neutral-700 hover:border-accent-500 transition-colors">
-        {displayFlag(selectedCurrency) ? (
+      <button
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center gap-2 px-3 py-2 bg-neutral-800 rounded-lg border border-neutral-700 hover:border-accent-500 transition-colors cursor-pointer"
+      >
+        {FLAG_MAP[selectedCurrency] ? (
           <img
             src={displayFlag(selectedCurrency)}
             alt={selectedCurrency}
@@ -57,58 +114,87 @@ export const CurrencyPicker = ({ type, currencies, selectedCurrency, onSelect })
           </div>
         )}
         <span className="text-white font-medium">{selectedCurrency}</span>
-        <img src="/icon-chevron-down.svg" alt="" className="w-4 h-4" />
-      </ComboboxTrigger>
+        <svg
+          className={`w-4 h-4 text-neutral-400 transition-transform ${isOpen ? "rotate-180" : ""}`}
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M19 9l-7 7-7-7"
+          />
+        </svg>
+      </button>
 
-      {/* Dropdown Content */}
-      <ComboboxContent className="bg-neutral-800 border border-neutral-700 rounded-xl p-2 min-w-[280px]">
-        {/* Search Input */}
-        <ComboboxInput
-          placeholder="Search currencies..."
-          className="mb-2 w-full px-3 py-2 bg-neutral-700 rounded-lg text-white placeholder:text-neutral-500 outline-none"
-        />
-        <ComboboxEmpty className="text-neutral-500 text-center py-4">
-          No currencies found.
-        </ComboboxEmpty>
+      {/* Dropdown */}
+      {isOpen && (
+        <div className="absolute top-full left-0 mt-2 bg-neutral-800 border border-neutral-700 rounded-xl p-2 min-w-[280px] z-50 shadow-xl">
+          {/* Search Input */}
+          <input
+            ref={inputRef}
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search currencies..."
+            className="mb-2 w-full px-3 py-2 bg-neutral-700 rounded-lg text-white placeholder:text-neutral-500 outline-none"
+          />
 
-        {/* Currency List */}
-        <ComboboxList className="max-h-64 overflow-y-auto">
-          {groups.map((group) => (
-            <ComboboxGroup key={group.label} items={group.items}>
-              <ComboboxLabel className="text-neutral-500 text-xs uppercase px-2 py-2 flex justify-between">
-                <span>{group.label}</span>
-                <span>{group.items.length}</span>
-              </ComboboxLabel>
-              <ComboboxSeparator className="h-px bg-neutral-700 my-1" />
-              <div className="flex flex-col">
-                {group.items.map((item) => (
-                  <ComboboxItem
-                    key={item.iso_code}
-                    value={item.iso_code}
-                    className="flex items-center gap-2 px-2 py-2 rounded-lg hover:bg-neutral-700 cursor-pointer"
-                  >
-                    {displayFlag(item.iso_code) ? (
-                      <img
-                        src={displayFlag(item.iso_code)}
-                        alt={item.iso_code}
-                        className="w-5 h-5 rounded-full"
-                      />
-                    ) : (
-                      <div className="w-5 h-5 rounded-full bg-neutral-600 flex items-center justify-center text-xs">
-                        🌐
-                      </div>
-                    )}
-                    <span className="text-white font-medium">{item.iso_code}</span>
-                    <span className="text-neutral-500 text-sm truncate">
-                      {item.name}
-                    </span>
-                  </ComboboxItem>
-                ))}
-              </div>
-            </ComboboxGroup>
-          ))}
-        </ComboboxList>
-      </ComboboxContent>
-    </Combobox>
+          {/* Currency List */}
+          <div className="max-h-64 overflow-y-auto">
+            {groups.length === 0 ? (
+              <p className="text-neutral-500 text-center py-4">
+                No currencies found.
+              </p>
+            ) : (
+              groups.map((group) => (
+                <div key={group.label}>
+                  <div className="flex justify-between text-neutral-500 text-xs uppercase px-2 py-2">
+                    <span>{group.label}</span>
+                    <span>{group.items.length}</span>
+                  </div>
+                  <div className="h-px bg-neutral-700 my-1" />
+                  <div className="flex flex-col">
+                    {group.items.map((item) => (
+                      <button
+                        key={item.iso_code}
+                        type="button"
+                        onClick={() => handleSelect(item.iso_code)}
+                        className={`flex items-center gap-2 px-2 py-2 rounded-lg cursor-pointer transition-colors w-full text-left ${
+                          item.iso_code === selectedCurrency
+                            ? "bg-accent-500/20"
+                            : "hover:bg-neutral-700"
+                        }`}
+                      >
+                        {displayFlag(item.iso_code) ? (
+                          <img
+                            src={displayFlag(item.iso_code)}
+                            alt={item.iso_code}
+                            className="w-5 h-5 rounded-full"
+                          />
+                        ) : (
+                          <div className="w-5 h-5 rounded-full bg-neutral-600 flex items-center justify-center text-xs">
+                            🌐
+                          </div>
+                        )}
+                        <span className="text-white font-medium">
+                          {item.iso_code}
+                        </span>
+                        <span className="text-neutral-500 text-sm truncate">
+                          {item.name}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                  <div className="h-px bg-neutral-700 my-2" />
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      )}
+    </div>
   );
 };
