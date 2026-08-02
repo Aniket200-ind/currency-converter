@@ -9,7 +9,15 @@ export const Converter = () => {
   const receiveId = useId();
   const [editing, setEditing] = useState(false);
 
-  const { amount, fromCurrency, toCurrency, receiveAmount, setAmount, swapCurrency, rate } = useCurrencyStore();
+  const {
+    amount,
+    fromCurrency,
+    toCurrency,
+    receiveAmount,
+    rate,
+    setAmount,
+    swapCurrency,
+  } = useCurrencyStore();
 
   const displayAmount =
     editing || !Number.isFinite(Number(amount))
@@ -27,7 +35,6 @@ export const Converter = () => {
       >
         <div className="flex flex-col sm:flex-row items-center gap-3">
           <Field label="Send" htmlFor={sendId}>
-            <CurrencyPicker type="from" />
             <input
               id={sendId}
               type="text"
@@ -40,13 +47,22 @@ export const Converter = () => {
               className="min-w-0 flex-1 text-2xl font-bold leading-none tracking-[-0.0125em] tabular-nums outline-none placeholder:text-white sm:text-3xl text-white"
               placeholder="0.00"
             />
+            <CurrencyPicker type="from" />
           </Field>
           <button
             onClick={swapCurrency}
             className="outline-none cursor-pointer bg-neutral-800 rounded-xl p-4 border border-neutral-700/40 hover:border hover:border-accent-500 transition-transform duration-200 ease-in-out hover:rotate-180 active:border-accent-500 active:rotate-180"
           >
-            <img src="/icon-exchange.svg" alt="exchange icon" className="hidden md:block"/>
-            <img src="/icon-exchange-vertical.svg" alt="exchange icon" className="md:hidden"/>
+            <img
+              src="/icon-exchange.svg"
+              alt="exchange icon"
+              className="hidden md:block"
+            />
+            <img
+              src="/icon-exchange-vertical.svg"
+              alt="exchange icon"
+              className="md:hidden"
+            />
           </button>
           <Field label="Receive" htmlFor={receiveId}>
             <input
@@ -59,6 +75,7 @@ export const Converter = () => {
               placeholder="0.00"
               readOnly
             />
+            <CurrencyPicker type="to" />
           </Field>
         </div>
         <div>
