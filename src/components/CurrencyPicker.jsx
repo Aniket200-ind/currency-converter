@@ -61,7 +61,6 @@ export const CurrencyPicker = ({ type }) => {
     setSearch("");
   };
 
-  // Close on outside click
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (containerRef.current && !containerRef.current.contains(e.target)) {
@@ -80,7 +79,6 @@ export const CurrencyPicker = ({ type }) => {
     }
   }, [isOpen]);
 
-  // Close on Escape
   useEffect(() => {
     const handleEscape = (e) => {
       if (e.key === "Escape") {
@@ -114,33 +112,31 @@ export const CurrencyPicker = ({ type }) => {
           </div>
         )}
         <span className="text-white font-medium">{selectedCurrency}</span>
-        <svg
+        <img
+          src="/icon-chevron-down.svg"
+          alt="Toggle dropdown"
           className={`w-4 h-4 text-neutral-400 transition-transform ${isOpen ? "rotate-180" : ""}`}
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M19 9l-7 7-7-7"
-          />
-        </svg>
+        />
       </button>
 
       {/* Dropdown */}
       {isOpen && (
-        <div className="absolute top-full right-0 mt-2 bg-neutral-800 border border-neutral-700 rounded-xl p-2 min-w-[280px] z-50 shadow-xl">
-          {/* Search Input */}
-          <input
-            ref={inputRef}
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search currencies..."
-            className="mb-2 w-full px-3 py-2 bg-neutral-800 border border-neutral-500 rounded-lg text-xs text-white placeholder:text-neutral-500 outline-none"
-          />
+        <div className="absolute top-full right-0 mt-2 bg-neutral-800 border border-neutral-700 rounded-md p-2 sm:min-w-80 z-50 shadow-xl">
+          <div className="relative mb-2">
+            <img
+              src="/icon-search.svg"
+              alt="Search"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 pointer-events-none"
+            />
+            <input
+              ref={inputRef}
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search currencies..."
+              className="w-full pl-9 pr-3 py-2 bg-neutral-800 border border-neutral-500 rounded text-xs text-white placeholder:text-neutral-500 outline-none"
+            />
+          </div>
 
           {/* Currency List */}
           <div className="max-h-80 overflow-y-auto scrollbar-none">
@@ -162,9 +158,9 @@ export const CurrencyPicker = ({ type }) => {
                         key={item.iso_code}
                         type="button"
                         onClick={() => handleSelect(item.iso_code)}
-                        className={`flex items-center gap-2 px-2 py-2 rounded-lg cursor-pointer transition-colors w-full text-left border ${
+                        className={`flex items-center gap-2 px-2 py-2 rounded cursor-pointer transition-colors w-full text-left border ${
                           item.iso_code === selectedCurrency
-                            ? "border-accent-500 bg-accent-500/10"
+                            ? "border-accent-500"
                             : "border-transparent hover:border-neutral-500"
                         }`}
                       >
@@ -189,13 +185,12 @@ export const CurrencyPicker = ({ type }) => {
                           <img
                             src="/icon-check.svg"
                             alt="Selected"
-                            className="w-4 h-4 text-accent-500"
+                            className="w-4 h-4 fill-accent-500 stroke-accent-500 stroke-2"
                           />
                         )}
                       </button>
                     ))}
                   </div>
-
                 </div>
               ))
             )}
