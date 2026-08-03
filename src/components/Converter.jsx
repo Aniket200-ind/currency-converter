@@ -26,15 +26,15 @@ export const Converter = () => {
 
   return (
     <div className="space-y-3">
-      <h2 className="uppercase text-sm font-extrabold text-neutral-500 tracking-wider">
+      <h2 className="uppercase font-bold text-neutral-200 tracking-wider">
         Check the rate
       </h2>
       <section
         aria-label="Currency converter"
-        className="bg-neutral-800/50 p-4 rounded-xl"
+        className="bg-neutral-800/50 px-4 rounded-xl"
       >
-        <div className="flex flex-col sm:flex-row items-center gap-3">
-          <Field label="Send" htmlFor={sendId}>
+        <div className="flex flex-col sm:flex-row items-center gap-3 pt-5">
+          <Field label="Send" htmlFor={sendId} className="w-full">
             <input
               id={sendId}
               type="text"
@@ -44,7 +44,7 @@ export const Converter = () => {
               onChange={(e) => setAmount(e.target.value)}
               onFocus={() => setEditing(true)}
               onBlur={() => setEditing(false)}
-              className="min-w-0 flex-1 text-2xl font-bold leading-none tracking-[-0.0125em] tabular-nums outline-none placeholder:text-white sm:text-3xl text-white"
+              className="min-w-0 flex-1 text-2xl font-bold leading-none tracking-[-0.0125em] tabular-nums outline-none placeholder:text-white sm:text-4xl text-white"
               placeholder="0.00"
             />
             <CurrencyPicker type="from" />
@@ -64,22 +64,23 @@ export const Converter = () => {
               className="md:hidden"
             />
           </button>
-          <Field label="Receive" htmlFor={receiveId}>
+          <Field label="Receive" htmlFor={receiveId} className="w-full">
             <input
               id={receiveId}
               type="text"
               inputMode="decimal"
               autoComplete="off"
               value={formatAmount(receiveAmount)}
-              className="min-w-0 flex-1 text-2xl font-bold leading-none tracking-[-0.0125em] tabular-nums outline-none placeholder:text-accent-500 sm:text-3xl text-accent-500"
+              className="min-w-0 flex-1 text-2xl font-bold leading-none tracking-[-0.0125em] tabular-nums outline-none placeholder:text-accent-500 sm:text-4xl text-accent-500"
               placeholder="0.00"
               readOnly
             />
             <CurrencyPicker type="to" />
           </Field>
         </div>
+        <hr className="border-t border-neutral-700 border-dashed -mx-4 mt-6" />
         <div>
-          <p className="text-neutral-500 text-[12px] py-5 px-1">
+          <p className="text-neutral-500 text-sm py-5 px-1">
             {`1 ${fromCurrency} = ${formatRate(rate)} ${toCurrency}`}
           </p>
           {/* TODO: Favorite and log buttons */}
@@ -96,7 +97,7 @@ function Field({ label, htmlFor, children, className = "" }) {
     >
       <label
         htmlFor={htmlFor}
-        className="block text-[10px] font-bold uppercase leading-5 tracking-widest text-label text-neutral-500"
+        className="block text-xs font-bold uppercase leading-5 tracking-widest text-label text-neutral-500"
       >
         {label}
       </label>
