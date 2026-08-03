@@ -56,12 +56,12 @@ export const Converter = () => {
             <img
               src="/icon-exchange.svg"
               alt="exchange icon"
-              className="hidden md:block"
+              className="hidden md:block w-10"
             />
             <img
               src="/icon-exchange-vertical.svg"
               alt="exchange icon"
-              className="md:hidden"
+              className="md:hidden w-5"
             />
           </button>
           <Field label="Receive" htmlFor={receiveId} className="w-full">
