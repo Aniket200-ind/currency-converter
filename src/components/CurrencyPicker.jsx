@@ -131,7 +131,7 @@ export const CurrencyPicker = ({ type }) => {
 
       {/* Dropdown */}
       {isOpen && (
-        <div className="absolute top-full left-0 mt-2 bg-neutral-800 border border-neutral-700 rounded-xl p-2 min-w-[280px] z-50 shadow-xl">
+        <div className="absolute top-full right-0 mt-2 bg-neutral-800 border border-neutral-700 rounded-xl p-2 min-w-[280px] z-50 shadow-xl">
           {/* Search Input */}
           <input
             ref={inputRef}
@@ -139,11 +139,11 @@ export const CurrencyPicker = ({ type }) => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search currencies..."
-            className="mb-2 w-full px-3 py-2 bg-neutral-700 rounded-lg text-white placeholder:text-neutral-500 outline-none"
+            className="mb-2 w-full px-3 py-2 bg-neutral-800 border border-neutral-500 rounded-lg text-xs text-white placeholder:text-neutral-500 outline-none"
           />
 
           {/* Currency List */}
-          <div className="max-h-64 overflow-y-auto">
+          <div className="max-h-80 overflow-y-auto scrollbar-none">
             {groups.length === 0 ? (
               <p className="text-neutral-500 text-center py-4">
                 No currencies found.
@@ -162,10 +162,10 @@ export const CurrencyPicker = ({ type }) => {
                         key={item.iso_code}
                         type="button"
                         onClick={() => handleSelect(item.iso_code)}
-                        className={`flex items-center gap-2 px-2 py-2 rounded-lg cursor-pointer transition-colors w-full text-left ${
+                        className={`flex items-center gap-2 px-2 py-2 rounded-lg cursor-pointer transition-colors w-full text-left border ${
                           item.iso_code === selectedCurrency
-                            ? "bg-accent-500/20"
-                            : "hover:bg-neutral-700"
+                            ? "border-accent-500 bg-accent-500/10"
+                            : "border-transparent hover:border-neutral-500"
                         }`}
                       >
                         {displayFlag(item.iso_code) ? (
@@ -182,13 +182,20 @@ export const CurrencyPicker = ({ type }) => {
                         <span className="text-white font-medium">
                           {item.iso_code}
                         </span>
-                        <span className="text-neutral-500 text-sm truncate">
+                        <span className="text-neutral-500 text-sm truncate flex-1">
                           {item.name}
                         </span>
+                        {item.iso_code === selectedCurrency && (
+                          <img
+                            src="/icon-check.svg"
+                            alt="Selected"
+                            className="w-4 h-4 text-accent-500"
+                          />
+                        )}
                       </button>
                     ))}
                   </div>
-                  <div className="h-px bg-neutral-700 my-2" />
+
                 </div>
               ))
             )}
