@@ -5,6 +5,7 @@ import Header from "./components/Header";
 import Ticker from "./components/Ticker";
 import { useCurrencyStore } from "./store/useCurrencyStore";
 import { Converter } from "./components/Converter";
+import { Toaster } from "react-hot-toast";
 
 function App() {
   const { fetchCurrencies, fetchTickerData, convertCurrency } =
@@ -23,6 +24,15 @@ function App() {
       <div className="max-w-5xl mx-auto px-4 sm:px-14 py-6">
         <Converter />
       </div>
+      <Toaster
+      position="bottom-right"
+      toastOptions={{
+          style: {
+            background: "#333",
+            color: "#fff",
+          },
+        }}
+      />
     </main>
   );
 }
