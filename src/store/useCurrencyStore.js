@@ -1,141 +1,216 @@
 //! src/store/useCurrencyStore.js
 
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 import { format, subDays } from "date-fns";
 import { parseAmount } from "../lib/format";
 
-export const useCurrencyStore = create((set, get) => ({
-  currencies: [],
-  isLoading: false,
-  error: null,
+export const useCurrencyStore = create(
+  persist(
+    (set, get) => ({
+      currencies: [],
+      isLoading: false,
+      error: null,
 
-  // Fetch all available currencies from the Frankfurter API
-  async fetchCurrencies() {
-    set({ isLoading: true, error: null });
-    try {
-      const response = await fetch("https://api.frankfurter.dev/v2/currencies");
-      if (!response.ok) {
-        set({ isLoading: false, error: "Network response was not ok" });
-        return;
-      }
-      const data = await response.json();
-      set({ currencies: data, isLoading: false, error: null });
-    } catch (error) {
-      set({ isLoading: false, error: error.message });
-    }
-  },
+      // Fetch all available currencies from the Frankfurter API
+      async fetchCurrencies() {
+        set({ isLoading: true, error: null });
+        try {
+          const response = await fetch(
+            "https://api.frankfurter.dev/v2/currencies",
+          );
+          if (!response.ok) {
+            set({ isLoading: false, error: "Network response was not ok" });
+            return;
+          }
+          const data = await response.json();
+          set({ currencies: data, isLoading: false, error: null });
+        } catch (error) {
+          set({ isLoading: false, error: error.message });
+        }
+      },
 
-  tickerData: [],
-  isTickerLoading: false,
-  tickerError: null,
+      tickerData: [],
+      isTickerLoading: false,
+      tickerError: null,
 
-  // Fetch ticker data for the last 5 days from the Frankfurter API
-  async fetchTickerData() {
-    let pastDateStr = format(subDays(new Date(), 5), "yyyy-MM-dd");
+      // Fetch ticker data for the last 5 days from the Frankfurter API
+      async fetchTickerData() {
+        let pastDateStr = format(subDays(new Date(), 5), "yyyy-MM-dd");
 
-    set({ isTickerLoading: true, tickerError: null });
-    try {
-      const response = await fetch(
-        `https://api.frankfurter.dev/v2/rates?base=INR&from=${pastDateStr}`,
-      );
-      if (!response.ok) {
+        set({ isTickerLoading: true, tickerError: null });
+        try {
+          const response = await fetch(
+            `https://api.frankfurter.dev/v2/rates?base=INR&from=${pastDateStr}`,
+          );
+          if (!response.ok) {
+            set({
+              isTickerLoading: false,
+              tickerError: "Network response for Ticker Data was not ok",
+            });
+            return;
+          }
+          const data = await response.json();
+          const uniqueDates = [
+            ...new Set(data.map((item) => item.date)),
+          ].sort();
+          const latestDate = uniqueDates[uniqueDates.length - 1];
+          const previousDate = uniqueDates[uniqueDates.length - 2];
+
+          const latestData = data.filter((item) => item.date === latestDate);
+          const previousData = data.filter(
+            (item) => item.date === previousDate,
+          );
+
+          const previousRatesMap = {};
+          previousData.forEach((item) => {
+            previousRatesMap[item.quote] = item.rate;
+          });
+
+          const tickerData = latestData.map((item) => {
+            const latestRate = item.rate;
+            const previousRate = previousRatesMap[item.quote];
+            const percentageChange = previousRate
+              ? ((latestRate - previousRate) / previousRate) * 100
+              : 0;
+            return {
+              code: item.quote,
+              rate: latestRate,
+              change: percentageChange.toFixed(2),
+            };
+          });
+
+          set({ tickerData, isTickerLoading: false, tickerError: null });
+        } catch (error) {
+          set({ isTickerLoading: false, tickerError: error.message });
+        }
+      },
+
+      // Convert a currency amount to another currency using the Frankfurter API
+
+      rate: 0,
+      amount: "1000",
+      fromCurrency: "INR",
+      toCurrency: "USD",
+      receiveAmount: 0,
+      isConverting: false,
+      conversionError: null,
+
+      setAmount(value) {
+        const parsed = parseAmount(value);
+        const receiveAmount = Number.isFinite(parsed) ? parsed * get().rate : 0;
+        set({ amount: value, receiveAmount });
+      },
+
+      swapCurrency() {
+        const newFrom = get().toCurrency;
+        const newTo = get().fromCurrency;
+        set({ fromCurrency: newFrom, toCurrency: newTo });
+        get().convertCurrency(newFrom, newTo);
+      },
+
+      setFromCurrency(code) {
+        set({ fromCurrency: code });
+        get().convertCurrency(code, get().toCurrency);
+      },
+
+      setToCurrency(code) {
+        set({ toCurrency: code });
+        get().convertCurrency(get().fromCurrency, code);
+      },
+
+      async convertCurrency(fromCurrency, toCurrency) {
+        const from = fromCurrency || get().fromCurrency;
+        const to = toCurrency || get().toCurrency;
+
+        set({ isConverting: true, conversionError: null });
+        try {
+          const response = await fetch(
+            `https://api.frankfurter.dev/v2/rate/${from}/${to}`,
+          );
+          if (!response.ok) {
+            set({ isConverting: false, error: "Network response was not ok" });
+            return;
+          }
+          const data = await response.json();
+          const rate = data.rate;
+          const receiveAmount = parseAmount(get().amount) * rate;
+          set({
+            rate,
+            receiveAmount,
+            fromCurrency: from,
+            toCurrency: to,
+            isConverting: false,
+            conversionError: null,
+          });
+        } catch (error) {
+          set({ isConverting: false, conversionError: error.message });
+        }
+      },
+
+      favorites: [],
+      conversionLog: [],
+
+      addFavoritePair(from, to) {
+        const exists = get().favorites.some(
+          (pair) => pair.from === from && pair.to === to,
+        );
+        if (!exists) {
+          set({ favorites: [...get().favorites, { from, to }] });
+        }
+      },
+
+      removeFavoritePair(from, to) {
         set({
-          isTickerLoading: false,
-          tickerError: "Network response for Ticker Data was not ok",
+          favorites: get().favorites.filter(
+            (pair) => !(pair.from === from && pair.to === to),
+          ),
         });
-        return;
-      }
-      const data = await response.json();
-      const uniqueDates = [...new Set(data.map((item) => item.date))].sort();
-      const latestDate = uniqueDates[uniqueDates.length - 1];
-      const previousDate = uniqueDates[uniqueDates.length - 2];
+      },
 
-      const latestData = data.filter((item) => item.date === latestDate);
-      const previousData = data.filter((item) => item.date === previousDate);
+      isFavoritePair(from, to) {
+        return get().favorites.some(
+          (pair) => pair.from === from && pair.to === to,
+        );
+      },
 
-      const previousRatesMap = {};
-      previousData.forEach((item) => {
-        previousRatesMap[item.quote] = item.rate;
-      });
+      toggleFavoritePair(from, to) {
+        if (get().isFavoritePair(from, to)) {
+          get().removeFavoritePair(from, to);
+        } else {
+          get().addFavoritePair(from, to);
+        }
+      },
 
-      const tickerData = latestData.map((item) => {
-        const latestRate = item.rate;
-        const previousRate = previousRatesMap[item.quote];
-        const percentageChange = previousRate
-          ? ((latestRate - previousRate) / previousRate) * 100
-          : 0;
-        return {
-          code: item.quote,
-          rate: latestRate,
-          change: percentageChange.toFixed(2),
+      logConversion(from, to, sendAmount, receiveAmount) {
+        const entry = {
+          id: crypto.randomUUID(),
+          from,
+          to,
+          sendAmount,
+          receiveAmount,
+          rate: get().rate,
+          timestamp: new Date().toISOString(),
         };
-      });
+        set({ conversionLog: [entry, ...get().conversionLog] });
+      },
 
-      set({ tickerData, isTickerLoading: false, tickerError: null });
-    } catch (error) {
-      set({ isTickerLoading: false, tickerError: error.message });
-    }
-  },
+      clearLog() {
+        set({ conversionLog: [] });
+      },
 
-  // Convert a currency amount to another currency using the Frankfurter API
-
-  rate: 0,
-  amount: "1000",
-  fromCurrency: "INR",
-  toCurrency: "USD",
-  receiveAmount: 0,
-  isConverting: false,
-  conversionError: null,
-
-  setAmount(value) {
-    const parsed = parseAmount(value);
-    const receiveAmount = Number.isFinite(parsed) ? parsed * get().rate : 0;
-    set({ amount: value, receiveAmount });
-  },
-
-  swapCurrency() {
-    const newFrom = get().toCurrency;
-    const newTo = get().fromCurrency;
-    set({ fromCurrency: newFrom, toCurrency: newTo });
-    get().convertCurrency(newFrom, newTo);
-  },
-
-  setFromCurrency(code){
-    set({ fromCurrency: code });
-    get().convertCurrency(code, get().toCurrency);
-  },
-
-  setToCurrency(code){
-    set({ toCurrency: code });
-    get().convertCurrency(get().fromCurrency, code);
-  },
-
-  async convertCurrency(fromCurrency, toCurrency) {
-    const from = fromCurrency || get().fromCurrency;
-    const to = toCurrency || get().toCurrency;
-
-    set({ isConverting: true, conversionError: null });
-    try {
-      const response = await fetch(
-        `https://api.frankfurter.dev/v2/rate/${from}/${to}`,
-      );
-      if (!response.ok) {
-        set({ isConverting: false, error: "Network response was not ok" });
-        return;
-      }
-      const data = await response.json();
-      const rate = data.rate;
-      const receiveAmount = parseAmount(get().amount) * rate;
-      set({
-        rate,
-        receiveAmount,
-        fromCurrency: from,
-        toCurrency: to,
-        isConverting: false,
-        conversionError: null,
-      });
-    } catch (error) {
-      set({ isConverting: false, conversionError: error.message });
-    }
-  },
-}));
+      deleteLogEntry(id) {
+        set({
+          conversionLog: get().conversionLog.filter((entry) => entry.id !== id),
+        });
+      },
+    }),
+    {
+      name: "fx-checker-storage",
+      partialize: (state) => ({
+        favorites: state.favorites,
+        conversionLog: state.conversionLog,
+      }),
+    },
+  ),
+);
