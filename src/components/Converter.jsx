@@ -141,7 +141,7 @@ export const Converter = () => {
             </button>
             <button 
             onClick={handleLog}
-            className="uppercase border border-accent-500 text-neutral-200 text-sm font-bold px-4 py-2 rounded-lg cursor-pointer hover:bg-accent-500/15 transition-all ease-in-out tracking-wide">
+            className="uppercase border border-accent-500 text-neutral-200 text-sm font-bold px-4 py-2 rounded-lg cursor-pointer hover:bg-accent-800/50 transition-all ease-in-out tracking-wide">
               Log Conversion
             </button>
           </div>
