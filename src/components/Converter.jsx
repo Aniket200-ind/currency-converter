@@ -3,6 +3,7 @@ import { useId, useState } from "react";
 import { useCurrencyStore } from "../store/useCurrencyStore";
 import { formatAmount, formatEditableAmount, formatRate } from "../lib/format";
 import { CurrencyPicker } from "./CurrencyPicker";
+import toast from "react-hot-toast";
 
 export const Converter = () => {
   const sendId = useId();
@@ -11,18 +12,33 @@ export const Converter = () => {
 
   const {
     amount,
+    clearLog,
+    deleteLogEntry,
     fromCurrency,
-    toCurrency,
-    receiveAmount,
+    favorites,
+    logConversion,
     rate,
+    receiveAmount,
     setAmount,
     swapCurrency,
+    toggleFavoritePair,
+    toCurrency,
   } = useCurrencyStore();
 
   const displayAmount =
     editing || !Number.isFinite(Number(amount))
       ? amount
       : formatEditableAmount(Number(amount));
+
+  const isFav = favorites.some(pair => pair.from === fromCurrency && pair.to === toCurrency)
+
+  const handleFavoriteClick = () => {
+    if(fromCurrency === toCurrency){
+      toast.error("Cannot favorite the same currency pair")
+      return;
+    }
+    toggleFavoritePair(fromCurrency, toCurrency);
+  };
 
   return (
     <div className="space-y-3">
@@ -79,11 +95,30 @@ export const Converter = () => {
           </Field>
         </div>
         <hr className="border-t border-neutral-700 border-dashed -mx-4 mt-6" />
-        <div>
+        <div className="flex flex-col sm:flex-row justify-between items-center">
           <p className="text-neutral-500 text-sm py-5 px-1">
             {`1 ${fromCurrency} = ${formatRate(rate)} ${toCurrency}`}
           </p>
-          {/* TODO: Favorite and log buttons */}
+          <div className="flex space-x-4 pb-4 sm:pb-0">
+            <button
+              onClick={handleFavoriteClick}
+              className="flex justify-around items-center gap-2 uppercase bg-neutral-800 border border-neutral-600 text-neutral-200 text-sm pl-2 pr-4 py-2 rounded-lg font-semibold cursor-pointer hover:bg-neutral-700 tracking-wide"
+            >
+              {isFav ? (
+                <img
+                  src="/icon-star-filled.svg"
+                  alt="Favorited"
+                  className="w-5"
+                />
+              ) : (
+                <img src="/icon-star.svg" alt="Favorite" className="w-5" />
+              )}
+              {isFav ? `Favorited` : `Favorite`}
+            </button>
+            <button className="uppercase border border-accent-500 text-neutral-200 text-sm font-bold px-4 py-2 rounded-lg cursor-pointer hover:text-neutral-800 hover:bg-accent-500 transition-all ease-in-out tracking-wide">
+              Log Conversion
+            </button>
+          </div>
         </div>
       </section>
     </div>
