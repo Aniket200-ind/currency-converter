@@ -1,5 +1,5 @@
 //! src/components/Converter.jsx
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useCurrencyStore } from "../store/useCurrencyStore";
 import { formatAmount, formatEditableAmount, formatRate } from "../lib/format";
 import { CurrencyPicker } from "./CurrencyPicker";
@@ -9,11 +9,10 @@ export const Converter = () => {
   const sendId = useId();
   const receiveId = useId();
   const [editing, setEditing] = useState(false);
+  const lastLogged = useRef(0)
 
   const {
     amount,
-    clearLog,
-    deleteLogEntry,
     fromCurrency,
     favorites,
     logConversion,
@@ -30,14 +29,38 @@ export const Converter = () => {
       ? amount
       : formatEditableAmount(Number(amount));
 
-  const isFav = favorites.some(pair => pair.from === fromCurrency && pair.to === toCurrency)
+  const isFav = favorites.some(
+    (pair) => pair.from === fromCurrency && pair.to === toCurrency,
+  );
 
   const handleFavoriteClick = () => {
-    if(fromCurrency === toCurrency){
-      toast.error("Cannot favorite the same currency pair")
+    if (fromCurrency === toCurrency) {
+      toast.error("Cannot favorite the same currency pair");
       return;
     }
     toggleFavoritePair(fromCurrency, toCurrency);
+  };
+
+  const handleLog = () => {
+    const now = Date.now();
+    if (fromCurrency === toCurrency) {
+      toast.error("Cannot log the same currency pair");
+      return;
+    }
+
+    if (!receiveAmount || receiveAmount === 0) {
+  toast.error("Enter a valid amount first");
+  return;
+
+}
+
+  if(now - lastLogged.current < 3000) {
+    toast.error("Please wait before logging again")
+    return; 
+  }
+    logConversion(fromCurrency, toCurrency, amount, receiveAmount);
+    lastLogged.current = now;
+    toast.success("Conversion logged successfully");
   };
 
   return (
@@ -55,12 +78,13 @@ export const Converter = () => {
               id={sendId}
               type="text"
               inputMode="decimal"
+              pattern="[0-9]*"
               autoComplete="off"
               value={displayAmount}
               onChange={(e) => setAmount(e.target.value)}
               onFocus={() => setEditing(true)}
               onBlur={() => setEditing(false)}
-              className="min-w-0 flex-1 text-2xl font-bold leading-none tracking-[-0.0125em] tabular-nums outline-none placeholder:text-white sm:text-4xl text-white"
+              className="border-2 border-transparent min-w-0 flex-1 text-2xl font-bold leading-none tracking-[-0.0125em] tabular-nums outline-none placeholder:text-white sm:text-4xl text-white rounded-md focus-within:border-2 focus-within:border-accent-500/60"
               placeholder="0.00"
             />
             <CurrencyPicker type="from" />
@@ -87,7 +111,7 @@ export const Converter = () => {
               inputMode="decimal"
               autoComplete="off"
               value={formatAmount(receiveAmount)}
-              className="min-w-0 flex-1 text-2xl font-bold leading-none tracking-[-0.0125em] tabular-nums outline-none placeholder:text-accent-500 sm:text-4xl text-accent-500"
+              className="border-2 border-transparent min-w-0 flex-1 text-2xl font-bold leading-none tracking-[-0.0125em] tabular-nums outline-none placeholder:text-accent-500 sm:text-4xl text-accent-500 rounded-md focus-within:border-2 focus-within:border-accent-500/60"
               placeholder="0.00"
               readOnly
             />
@@ -115,7 +139,9 @@ export const Converter = () => {
               )}
               {isFav ? `Favorited` : `Favorite`}
             </button>
-            <button className="uppercase border border-accent-500 text-neutral-200 text-sm font-bold px-4 py-2 rounded-lg cursor-pointer hover:text-neutral-800 hover:bg-accent-500 transition-all ease-in-out tracking-wide">
+            <button 
+            onClick={handleLog}
+            className="uppercase border border-accent-500 text-neutral-200 text-sm font-bold px-4 py-2 rounded-lg cursor-pointer hover:bg-accent-500/15 transition-all ease-in-out tracking-wide">
               Log Conversion
             </button>
           </div>
