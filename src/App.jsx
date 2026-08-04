@@ -6,6 +6,7 @@ import Ticker from "./components/Ticker";
 import { useCurrencyStore } from "./store/useCurrencyStore";
 import { Converter } from "./components/Converter";
 import { Toaster } from "react-hot-toast";
+import { TabBar } from "./components/TabBar";
 
 function App() {
   const { fetchCurrencies, fetchTickerData, convertCurrency } =
@@ -23,6 +24,7 @@ function App() {
       <Ticker />
       <div className="max-w-5xl mx-auto px-4 sm:px-14 py-6">
         <Converter />
+        <TabBar />
       </div>
       <Toaster
       position="bottom-right"
