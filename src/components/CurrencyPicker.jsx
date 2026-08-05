@@ -98,7 +98,7 @@ export const CurrencyPicker = ({ type }) => {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-2 bg-neutral-800 rounded-lg border border-neutral-700 hover:border-accent-500 transition-colors cursor-pointer"
+        className="flex items-center gap-2 px-3 py-2 bg-neutral-800 rounded-lg border border-neutral-700 hover:border-accent-500 transition-colors cursor-pointer focus:outline-none focus:border-accent-500"
       >
         {FLAG_MAP[selectedCurrency] ? (
           <img
