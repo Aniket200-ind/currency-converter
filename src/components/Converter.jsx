@@ -91,7 +91,7 @@ export const Converter = () => {
           </Field>
           <button
             onClick={swapCurrency}
-            className="outline-none cursor-pointer bg-neutral-800 rounded-xl p-4 border border-neutral-700/40 hover:border hover:border-accent-500 transition-transform duration-200 ease-in-out hover:rotate-180 active:border-accent-500 active:rotate-180 focus:border-accent-500"
+            className="outline-none cursor-pointer bg-neutral-800 rounded-xl p-4 border border-neutral-700/40 hover:border hover:border-accent-500 transition-transform duration-200 ease-in-out hover:rotate-180 active:border-accent-500 active:rotate-180 focus-visible:border-accent-500"
           >
             <img
               src="/icon-exchange.svg"
@@ -126,7 +126,7 @@ export const Converter = () => {
           <div className="flex space-x-4 pb-4 sm:pb-0">
             <button
               onClick={handleFavoriteClick}
-              className="flex justify-around items-center gap-2 uppercase bg-neutral-800 border border-neutral-600 text-neutral-200 text-sm pl-2 pr-4 py-2 rounded-lg font-semibold cursor-pointer hover:bg-neutral-700 tracking-wide focus:outline-none focus:border-accent-500"
+              className="flex justify-around items-center gap-2 uppercase bg-neutral-800 border border-neutral-600 text-neutral-200 text-sm pl-2 pr-4 py-2 rounded-lg font-semibold cursor-pointer hover:bg-neutral-700 tracking-wide outline-none focus-visible:border-accent-500"
             >
               {isFav ? (
                 <img
@@ -141,7 +141,7 @@ export const Converter = () => {
             </button>
             <button 
             onClick={handleLog}
-            className="uppercase border border-accent-500 text-neutral-200 text-sm font-bold px-4 py-2 rounded-lg cursor-pointer hover:bg-accent-800/50 transition-all ease-in-out tracking-wide focus:outline-2 focus:outline-accent-500">
+            className="uppercase border border-accent-500 text-neutral-200 text-sm font-bold px-4 py-2 rounded-lg cursor-pointer hover:bg-accent-800/50 transition-all ease-in-out tracking-wide focus-visible:outline-2 focus-visible:outline-accent-500">
               Log Conversion
             </button>
           </div>
