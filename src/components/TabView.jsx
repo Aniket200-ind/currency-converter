@@ -5,6 +5,7 @@ import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { TabListDesktop } from "./TabListDesktop";
 import { TabListMobile } from "./TabListMobile";
 import { FavoriteList } from "./FavoriteList";
+import { LogList } from "./LogList";
 
 const tabs = [
   { value: "history", label: "History" },
@@ -33,7 +34,9 @@ export function TabView() {
       <TabsContent value="favorites">
         <FavoriteList />
       </TabsContent>
-      <TabsContent value="log">Log content</TabsContent>
+      <TabsContent value="log">
+        <LogList />
+      </TabsContent>
     </Tabs>
   );
 }
