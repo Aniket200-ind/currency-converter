@@ -9,13 +9,14 @@ import { Toaster } from "react-hot-toast";
 import { TabView } from "./components/TabView";
 
 function App() {
-  const { fetchCurrencies, fetchTickerData, convertCurrency } =
+  const { fetchCurrencies, fetchTickerData, convertCurrency, fetchFavoriteRates } =
     useCurrencyStore();
 
   useEffect(() => {
     fetchCurrencies();
     fetchTickerData();
     convertCurrency();
+    fetchFavoriteRates();
   }, []);
 
   return (
