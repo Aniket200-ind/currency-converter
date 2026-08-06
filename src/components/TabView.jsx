@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { TabListDesktop } from "./TabListDesktop";
 import { TabListMobile } from "./TabListMobile";
+import { FavoriteList } from "./FavoriteList";
 
 const tabs = [
   { value: "history", label: "History" },
@@ -17,8 +18,22 @@ export function TabView() {
 
   return (
     <Tabs value={value} onValueChange={setValue} className="mt-7">
-      <TabListMobile tabs={tabs} value={value} onValueChange={setValue} className="md:hidden" />
-      <TabListDesktop tabs={tabs} className="hidden md:block border-b border-neutral-800 pb-2" />
+      <TabListMobile
+        tabs={tabs}
+        value={value}
+        onValueChange={setValue}
+        className="md:hidden"
+      />
+      <TabListDesktop
+        tabs={tabs}
+        className="hidden md:block border-b border-neutral-800 pb-2"
+      />
+      <TabsContent value="history">History content</TabsContent>
+      <TabsContent value="compare">Compare content</TabsContent>
+      <TabsContent value="favorites">
+        <FavoriteList />
+      </TabsContent>
+      <TabsContent value="log">Log content</TabsContent>
     </Tabs>
   );
 }
