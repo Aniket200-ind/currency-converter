@@ -25,7 +25,7 @@ export const LogList = () => {
   };
 
   return logCount === 0 ? (
-    <section className="flex flex-col justify-center items-center space-y-2">
+    <section className="flex flex-col justify-center items-center space-y-2 mt-4">
       <h2 className="text-neutral-300 text-xl mt-10 tracking-wide">
         No Conversions logged yet
       </h2>
@@ -35,46 +35,46 @@ export const LogList = () => {
       </p>
     </section>
   ) : (
-   <section className="bg-neutral-800/50 rounded-xl border border-neutral-700/60 p-3 sm:p-4">
-  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
-    <h2 className="text-neutral-300 text-base sm:text-xl tracking-wide">
-      Conversion Log
-    </h2>
-    <div className="flex flex-wrap justify-between items-center gap-2 sm:gap-5">
-      <p className="text-neutral-400 uppercase tracking-wide text-xs sm:text-sm">
-        {logCount === 1 ? `${logCount} Log` : `${logCount} Logs`}
-      </p>
-     <div className="space-x-3">
-       <button
-        onClick={handleCsvDownload}
-        className="text-neutral-300 uppercase bg-neutral-700/55 border border-neutral-700 px-2.5 sm:px-3 py-1 rounded-md cursor-pointer text-xs sm:text-sm"
-      >
-        Export
-      </button>
-      <button
-        onClick={handleClearLog}
-        className="text-neutral-300 uppercase bg-neutral-700/55 border border-neutral-700 px-2.5 sm:px-3 py-1 rounded-md cursor-pointer text-xs sm:text-sm"
-      >
-        Clear all
-      </button>
-     </div>
-    </div>
-  </div>
-  <div className="mt-3 sm:mt-4 space-y-3 sm:space-y-4">
-    {conversionLog.map((item) => (
-      <LogListItem
-        key={item.id}
-        from={item.from}
-        to={item.to}
-        sendAmount={`${item.sendAmount} ${item.from}`}
-        receiveAmount={`${item.receiveAmount} ${item.to}`}
-        timestamp={item.timestamp}
-        handleDeleteLogEntry={() => handleDeleteLogEntry(item.id)}
-        formatTime={() => formatTime(item.timestamp)}
-      />
-    ))}
-  </div>
-</section>
+    <section className="bg-neutral-800/50 rounded-xl border border-neutral-700/60 p-3 sm:p-4 mt-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
+        <h2 className="text-neutral-300 text-base sm:text-xl tracking-wide">
+          Conversion Log
+        </h2>
+        <div className="flex flex-wrap justify-between items-center gap-2 sm:gap-5">
+          <p className="text-neutral-400 uppercase tracking-wide text-xs sm:text-sm">
+            {logCount === 1 ? `${logCount} Log` : `${logCount} Logs`}
+          </p>
+          <div className="space-x-3">
+            <button
+              onClick={handleCsvDownload}
+              className="text-neutral-300 uppercase bg-neutral-700/55 border border-neutral-700 px-2.5 sm:px-3 py-1 rounded-md cursor-pointer text-xs sm:text-sm focus-visible:outline-none focus-visible:border-accent-500"
+            >
+              Export
+            </button>
+            <button
+              onClick={handleClearLog}
+              className="text-neutral-300 uppercase bg-neutral-700/55 border border-neutral-700 px-2.5 sm:px-3 py-1 rounded-md cursor-pointer text-xs sm:text-sm focus-visible:outline-none focus-visible:border-accent-500"
+            >
+              Clear all
+            </button>
+          </div>
+        </div>
+      </div>
+      <div className="mt-3 sm:mt-4 space-y-3 sm:space-y-4">
+        {conversionLog.map((item) => (
+          <LogListItem
+            key={item.id}
+            from={item.from}
+            to={item.to}
+            sendAmount={`${item.sendAmount} ${item.from}`}
+            receiveAmount={`${item.receiveAmount} ${item.to}`}
+            timestamp={item.timestamp}
+            handleDeleteLogEntry={() => handleDeleteLogEntry(item.id)}
+            formatTime={() => formatTime(item.timestamp)}
+          />
+        ))}
+      </div>
+    </section>
   );
 };
 
@@ -109,7 +109,7 @@ function LogListItem({
         <button
           type="button"
           onClick={handleDeleteLogEntry}
-          className="border border-neutral-700 rounded-md p-2 cursor-pointer hover:bg-red-500"
+          className="border border-neutral-700 rounded-md p-2 cursor-pointer hover:bg-red-500 focus-visible:outline-none focus-visible:border-accent-500"
         >
           <img src="/icon-delete.svg" alt="Delete" />
         </button>

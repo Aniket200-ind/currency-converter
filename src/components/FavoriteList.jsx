@@ -13,7 +13,7 @@ export const FavoriteList = () => {
 
   const favoritesCount = favorites.length;
   return favoritesCount === 0 ? (
-    <section className="flex flex-col justify-center items-center space-y-2">
+    <section className="flex flex-col justify-center items-center space-y-2 mt-4">
       <h2 className="text-neutral-300 text-xl mt-10 tracking-wide">
         No pinned pairs yet
       </h2>
@@ -23,7 +23,7 @@ export const FavoriteList = () => {
       </p>
     </section>
   ) : (
-    <section className="bg-neutral-800/50 rounded-xl border border-neutral-700/60 p-4">
+    <section className="bg-neutral-800/50 rounded-xl border border-neutral-700/60 p-4 mt-4">
       <div className="flex items-center justify-between">
         <h2 className="text-neutral-300 text-lg sm:text-xl tracking-wide">
           Pinned pairs
@@ -106,7 +106,7 @@ function FavoriteListItem({
         </div>
         <button
           type="button"
-          className="bg-neutral-700 border border-accent-500 rounded-md p-2 cursor-pointer"
+          className="bg-neutral-700 border border-accent-500 rounded-md p-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-accent-500"
           aria-label={`Unpin ${from} to ${to}`}
           onClick={onRemove}
         >
