@@ -185,7 +185,7 @@ export const CurrencyPicker = ({ type }) => {
                           <img
                             src="/icon-check.svg"
                             alt="Selected"
-                            className="w-4 h-4 fill-accent-500 stroke-accent-500 stroke-2"
+                            className="w-4 h-4"
                           />
                         )}
                       </button>
