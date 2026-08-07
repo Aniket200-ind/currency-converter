@@ -19,6 +19,11 @@ export const LogList = () => {
     toast.success("Log cleared successfully");
   };
 
+  const handleDeleteLogEntry = (id) => {
+    deleteLogEntry(id);
+    toast.success("Log entry deleted");
+  };
+
   return logCount === 0 ? (
     <section className="flex flex-col justify-center items-center space-y-2">
       <h2 className="text-neutral-300 text-xl mt-10 tracking-wide">
@@ -30,44 +35,46 @@ export const LogList = () => {
       </p>
     </section>
   ) : (
-    <section className="bg-neutral-800/50 rounded-xl border border-neutral-700/60 p-4">
-      <div className="flex items-center justify-between">
-        <h2 className="text-neutral-300 text-lg sm:text-xl tracking-wide">
-          Conversion Log
-        </h2>
-        <div className="flex gap-5 items-center">
-          <p className="text-neutral-400 uppercase tracking-wide">
-            {logCount === 1 ? `${logCount} Log` : `${logCount} Logs`}
-          </p>
-          <button
-            onClick={handleCsvDownload}
-            className="text-neutral-300 uppercase bg-neutral-700/55 border border-neutral-700 px-3 py-1 rounded-md cursor-pointer"
-          >
-            Export
-          </button>
-          <button
-            onClick={handleClearLog}
-            className="text-neutral-300 uppercase bg-neutral-700/55 border border-neutral-700 px-3 py-1 rounded-md cursor-pointer"
-          >
-            Clear all
-          </button>
-        </div>
-      </div>
-      <div className="mt-4 space-y-4">
-        {conversionLog.map((item) => (
-          <LogListItem
-            key={item.id}
-            from={item.from}
-            to={item.to}
-            sendAmount={`${item.sendAmount} ${item.from}`}
-            receiveAmount={`${item.receiveAmount} ${item.to}`}
-            timestamp={item.timestamp}
-            deleteLogEntry={() => deleteLogEntry(item.id)}
-            formatTime={() => formatTime(item.timestamp)}
-          />
-        ))}
-      </div>
-    </section>
+   <section className="bg-neutral-800/50 rounded-xl border border-neutral-700/60 p-3 sm:p-4">
+  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
+    <h2 className="text-neutral-300 text-base sm:text-xl tracking-wide">
+      Conversion Log
+    </h2>
+    <div className="flex flex-wrap justify-between items-center gap-2 sm:gap-5">
+      <p className="text-neutral-400 uppercase tracking-wide text-xs sm:text-sm">
+        {logCount === 1 ? `${logCount} Log` : `${logCount} Logs`}
+      </p>
+     <div className="space-x-3">
+       <button
+        onClick={handleCsvDownload}
+        className="text-neutral-300 uppercase bg-neutral-700/55 border border-neutral-700 px-2.5 sm:px-3 py-1 rounded-md cursor-pointer text-xs sm:text-sm"
+      >
+        Export
+      </button>
+      <button
+        onClick={handleClearLog}
+        className="text-neutral-300 uppercase bg-neutral-700/55 border border-neutral-700 px-2.5 sm:px-3 py-1 rounded-md cursor-pointer text-xs sm:text-sm"
+      >
+        Clear all
+      </button>
+     </div>
+    </div>
+  </div>
+  <div className="mt-3 sm:mt-4 space-y-3 sm:space-y-4">
+    {conversionLog.map((item) => (
+      <LogListItem
+        key={item.id}
+        from={item.from}
+        to={item.to}
+        sendAmount={`${item.sendAmount} ${item.from}`}
+        receiveAmount={`${item.receiveAmount} ${item.to}`}
+        timestamp={item.timestamp}
+        handleDeleteLogEntry={() => handleDeleteLogEntry(item.id)}
+        formatTime={() => formatTime(item.timestamp)}
+      />
+    ))}
+  </div>
+</section>
   );
 };
 
@@ -77,12 +84,12 @@ function LogListItem({
   sendAmount,
   receiveAmount,
   timestamp,
-  deleteLogEntry,
+  handleDeleteLogEntry,
   formatTime,
 }) {
   return (
     <div className="flex items-center justify-between p-3 bg-neutral-800/80 border border-neutral-700/50 last:border-0 rounded-lg">
-      <div className="flex items-center gap-10">
+      <div className="flex flex-col md:flex-row md:items-center md:gap-10">
         <p className="text-neutral-500 text-xs">{formatTime(timestamp)}</p>
         <p className="font-bold text-neutral-300 flex gap-2 text-sm">
           {from}
@@ -90,16 +97,18 @@ function LogListItem({
           {to}
         </p>
       </div>
-      <div className="space-x-5">
-        <span className="text-neutral-300 text-base">
-          {Number(sendAmount.split(" ")[0])}
-        </span>
-        <span className="text-accent-500 text-base">
-          {Number(receiveAmount.split(" ")[0]).toFixed(2)}
-        </span>
+      <div className="flex items-center gap-5">
+        <div className="flex flex-col md:flex-row items-end md:space-x-5">
+          <span className="text-neutral-300 text-base">
+            {Number(sendAmount.split(" ")[0])}
+          </span>
+          <span className="text-accent-500 text-base">
+            {Number(receiveAmount.split(" ")[0]).toFixed(2)}
+          </span>
+        </div>
         <button
           type="button"
-          onClick={deleteLogEntry}
+          onClick={handleDeleteLogEntry}
           className="border border-neutral-700 rounded-md p-2 cursor-pointer hover:bg-red-500"
         >
           <img src="/icon-delete.svg" alt="Delete" />
