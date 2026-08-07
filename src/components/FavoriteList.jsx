@@ -77,7 +77,7 @@ function FavoriteListItem({
       : formatPercent(change);
 
   return (
-    <div className="flex bg-neutral-800 items-center justify-between p-3 border-b border-neutral-700/60 last:border-0 rounded-lg transition-all ease-in-out">
+    <div className="flex bg-neutral-800/80 items-center justify-between p-3 border border-neutral-700/50 last:border-0 rounded-lg transition-all ease-in-out">
       {/* Favorite list item - Left side with currency codes */}
       <div>
         <p className="font-bold text-neutral-300 flex gap-2 text-sm">
@@ -110,7 +110,7 @@ function FavoriteListItem({
           aria-label={`Unpin ${from} to ${to}`}
           onClick={onRemove}
         >
-          <img src="/icon-star-filled.svg" alt="" />
+          <img src="/icon-star-filled.svg" alt="Unfavorite" />
         </button>
       </div>
     </div>
