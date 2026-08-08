@@ -134,7 +134,7 @@ export const CurrencyPicker = ({ type }) => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search currencies..."
-              className="w-full pl-9 pr-3 py-2 bg-neutral-800 border border-neutral-500 rounded text-xs text-white placeholder:text-neutral-500 outline-none"
+              className="w-full pl-9 pr-3 py-2 bg-neutral-800 border border-neutral-500 rounded text-xs text-white placeholder:text-neutral-500 outline-none focus-visible:border-accent-500"
             />
           </div>
 
@@ -158,7 +158,7 @@ export const CurrencyPicker = ({ type }) => {
                         key={item.iso_code}
                         type="button"
                         onClick={() => handleSelect(item.iso_code)}
-                        className={`flex items-center gap-2 px-2 py-2 rounded cursor-pointer transition-colors w-full text-left border ${
+                        className={`flex items-center gap-2 px-2 py-2 rounded cursor-pointer transition-colors w-full text-left border outline-none focus-visible:border-accent-500 ${
                           item.iso_code === selectedCurrency
                             ? "border-accent-500"
                             : "border-transparent hover:border-neutral-500"
