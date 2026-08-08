@@ -7,6 +7,7 @@ import { TabListMobile } from "./TabListMobile";
 import { FavoriteList } from "./FavoriteList";
 import { LogList } from "./LogList";
 import { CompareTab } from "./CompareTab";
+import { HistoryTab } from "./HistoryTab";
 
 const tabs = [
   { value: "history", label: "History" },
@@ -30,7 +31,9 @@ export function TabView() {
         tabs={tabs}
         className="hidden md:block border-b border-neutral-800 pb-2"
       />
-      <TabsContent value="history">History content</TabsContent>
+      <TabsContent value="history">
+        <HistoryTab />
+      </TabsContent>
       <TabsContent value="compare">
         <CompareTab />
       </TabsContent>
