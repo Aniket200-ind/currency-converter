@@ -35,7 +35,7 @@ export const LogList = () => {
       </p>
     </section>
   ) : (
-    <section className="bg-neutral-800/50 rounded-xl border border-neutral-700/60 p-3 sm:p-4 mt-4">
+    <section className="bg-neutral-800 rounded-xl border border-neutral-600/40 p-3 sm:p-4 mt-4">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
         <h2 className="text-neutral-300 text-base sm:text-xl tracking-wide">
           Conversion Log
@@ -47,13 +47,13 @@ export const LogList = () => {
           <div className="space-x-3">
             <button
               onClick={handleCsvDownload}
-              className="text-neutral-300 uppercase bg-neutral-700/55 border border-neutral-700 px-2.5 sm:px-3 py-1 rounded-md cursor-pointer text-xs sm:text-sm focus-visible:outline-none focus-visible:border-accent-500"
+              className="text-neutral-300 uppercase bg-neutral-700 border border-neutral-600 px-2.5 sm:px-3 py-1 rounded-md cursor-pointer text-xs sm:text-sm focus-visible:outline-none focus-visible:border-accent-500"
             >
               Export
             </button>
             <button
               onClick={handleClearLog}
-              className="text-neutral-300 uppercase bg-neutral-700/55 border border-neutral-700 px-2.5 sm:px-3 py-1 rounded-md cursor-pointer text-xs sm:text-sm focus-visible:outline-none focus-visible:border-accent-500"
+              className="text-neutral-300 uppercase bg-neutral-700 border border-neutral-600 px-2.5 sm:px-3 py-1 rounded-md cursor-pointer text-xs sm:text-sm focus-visible:outline-none focus-visible:border-accent-500"
             >
               Clear all
             </button>
@@ -88,7 +88,7 @@ function LogListItem({
   formatTime,
 }) {
   return (
-    <div className="flex items-center justify-between p-3 bg-neutral-800/80 border border-neutral-700/50 last:border-0 rounded-lg">
+    <div className="flex items-center justify-between p-3 bg-neutral-700/80 border border-neutral-600/50 rounded-lg">
       <div className="flex flex-col md:flex-row md:items-center md:gap-10">
         <p className="text-neutral-500 text-xs">{formatTime(timestamp)}</p>
         <p className="font-bold text-neutral-300 flex gap-2 text-sm">
