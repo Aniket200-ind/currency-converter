@@ -23,7 +23,7 @@ export const FavoriteList = () => {
       </p>
     </section>
   ) : (
-    <section className="bg-neutral-800/50 rounded-xl border border-neutral-700/60 p-4 mt-4">
+    <section className="bg-neutral-800 rounded-xl border border-neutral-600/40 p-4 mt-4">
       <div className="flex items-center justify-between">
         <h2 className="text-neutral-300 text-lg sm:text-xl tracking-wide">
           Pinned pairs
@@ -77,7 +77,7 @@ function FavoriteListItem({
       : formatPercent(change);
 
   return (
-    <div className="flex bg-neutral-800/80 items-center justify-between p-3 border border-neutral-700/50 last:border-0 rounded-lg transition-all ease-in-out">
+    <div className="flex bg-neutral-700/80 items-center justify-between p-3 border border-neutral-600/50 rounded-lg transition-all ease-in-out">
       {/* Favorite list item - Left side with currency codes */}
       <div>
         <p className="font-bold text-neutral-300 flex gap-2 text-sm">
