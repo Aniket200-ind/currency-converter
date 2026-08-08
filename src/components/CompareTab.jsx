@@ -29,7 +29,7 @@ export const CompareTab = () => {
   }
 
   return (
-    <section className="bg-neutral-800/50 rounded-xl border border-neutral-700/60 p-4 mt-4">
+    <section className="bg-neutral-800 rounded-xl border border-neutral-600/40 p-4 mt-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
         <div className="flex gap-5 items-center">
           <p className="uppercase text-sm text-neutral-500">Multi-Currency</p>
@@ -81,7 +81,7 @@ function CompareListItem({
   const convertedAmount = rate ? amount * rate : 0;
 
   return (
-    <div className="flex items-center justify-between bg-neutral-800/80 p-3 border border-neutral-700/50 last:border-0 rounded-lg">
+    <div className="flex items-center justify-between bg-neutral-700/80 p-3 border border-neutral-600/50 last:border-0 rounded-lg">
       <div className="flex items-center gap-5">
         <img
           src={displayFlag(currencyCode)}
