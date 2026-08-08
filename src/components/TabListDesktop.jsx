@@ -14,7 +14,7 @@ export function TabListDesktop({ tabs, className }) {
           <TabsTrigger
             key={tab.value}
             value={tab.value}
-            className="uppercase tracking-wider cursor-pointer text-md after:bg-accent-500 px-4"
+            className="uppercase tracking-wider cursor-pointer text-md after:bg-accent-500 px-4 border border-transparent focus-visible:outline-none focus-visible:border-accent-500 focus-visible:ring-0"
           >
             {tab.label}
             {tab.value === "favorites" && (
