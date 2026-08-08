@@ -1,9 +1,9 @@
 //! src/components/CompareTab.jsx
 
-import { useCurrencyStore } from "@/store/useCurrencyStore";
 import { getCompareCurrencies } from "@/lib/compareCurrencies";
-import { useEffect } from "react";
 import displayFlag from "@/lib/currencyFlag";
+import { useCurrencyStore } from "@/store/useCurrencyStore";
+import { useEffect } from "react";
 
 export const CompareTab = () => {
   const {
@@ -25,7 +25,7 @@ export const CompareTab = () => {
   }, [fromCurrency]);
 
   if (isCompareLoading) {
-    return <p>Loading...</p>;
+    return <CompareListLoading />;
   }
 
   return (
@@ -34,7 +34,7 @@ export const CompareTab = () => {
         <div className="flex gap-5 items-center">
           <p className="uppercase text-sm text-neutral-500">Multi-Currency</p>
           <p className="uppercase text-neutral-300 text-base">
-            1000 from {fromCurrency}
+            {amount} from {fromCurrency}
           </p>
         </div>
         <p className="text-neutral-500">{compareCurrenciesLength} pairs</p>
@@ -83,20 +83,22 @@ function CompareListItem({
   return (
     <div className="flex items-center justify-between bg-neutral-800/80 p-3 border border-neutral-700/50 last:border-0 rounded-lg">
       <div className="flex items-center gap-5">
-      <img
-        src={displayFlag(currencyCode)}
-        alt={`${currencyCode} flag`}
-        className="w-6 h-6"
-      />
-        <div className="flex flex-col">
-            <p className="text-neutral-300 text-base">{currencyCode}</p>
-        <p className="text-neutral-500 text-xs">{currencyName}</p>
+        <img
+          src={displayFlag(currencyCode)}
+          alt={`${currencyCode} flag`}
+          className="w-6 h-6"
+        />
+        <div className="flex flex-col pr-10">
+          <p className="text-neutral-300 text-base">{currencyCode}</p>
+          <p className="text-neutral-500 text-xs">{currencyName}</p>
         </div>
       </div>
 
       <div className="flex items-center gap-4">
         <div className="text-right">
-          <p className="text-base text-neutral-300">{convertedAmount.toFixed(2)}</p>
+          <p className="text-base text-neutral-300">
+            {convertedAmount.toFixed(2)}
+          </p>
           <p className="text-neutral-500 text-xs">@ {rate?.toFixed(4)}</p>
         </div>
 
@@ -113,5 +115,44 @@ function CompareListItem({
         </button>
       </div>
     </div>
+  );
+}
+
+function CompareListLoading() {
+  return (
+    <section className="bg-neutral-800/50 rounded-xl border border-neutral-700/60 p-4 mt-4 animate-pulse">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div className="flex gap-5 items-center">
+          <div className="h-4 w-24 rounded bg-neutral-700" />
+          <div className="h-4 w-36 rounded bg-neutral-700" />
+        </div>
+        <div className="h-4 w-20 rounded bg-neutral-700" />
+      </div>
+
+      <div className="mt-4 space-y-4">
+        {Array.from({ length: 6 }).map((_, index) => (
+          <div
+            key={index}
+            className="flex items-center justify-between bg-neutral-800/80 p-3 border border-neutral-700/50 rounded-lg"
+          >
+            <div className="flex items-center gap-5">
+              <div className="w-6 h-6 rounded-full bg-neutral-700" />
+              <div className="space-y-2">
+                <div className="h-4 w-16 rounded bg-neutral-700" />
+                <div className="h-3 w-24 rounded bg-neutral-700/70" />
+              </div>
+            </div>
+
+            <div className="flex items-center gap-4">
+              <div className="space-y-2 text-right">
+                <div className="h-4 w-20 rounded bg-neutral-700" />
+                <div className="h-3 w-16 rounded bg-neutral-700/70" />
+              </div>
+              <div className="h-10 w-10 rounded-md bg-neutral-700" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
