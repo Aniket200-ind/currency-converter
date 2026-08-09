@@ -1,7 +1,6 @@
-//! src/components/ChartTooltip.jsx
+//! src/components/historyTab/Tooltip.jsx
 
 import { formatTooltipDate } from "@/lib/format";
-
 
 export function ChartTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null;
@@ -17,8 +16,8 @@ export function ChartTooltip({ active, payload, label }) {
         <span
           className="w-2 h-2 rounded-full shrink-0"
           style={{
-            backgroundColor: 'var(--color-accent-500)',
-            boxShadow: '0 0 6px var(--color-accent-500)',
+            backgroundColor: "var(--color-accent-500)",
+            boxShadow: "0 0 6px var(--color-accent-500)",
           }}
         />
         <span className="text-neutral-200 font-bold text-base tracking-wide tabular-nums">
