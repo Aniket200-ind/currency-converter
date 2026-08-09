@@ -1,13 +1,13 @@
 //! src/components/TabView.jsx
 
-import { useState } from "react";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
+import { useState } from "react";
+import { CompareTab } from "./compareTab/CompareTab";
+import { FavoriteList } from "./favoriteList/FavoriteList";
+import { HistoryTab } from "./historyTab/HistoryTab";
+import { LogList } from "./LogList";
 import { TabListDesktop } from "./TabListDesktop";
 import { TabListMobile } from "./TabListMobile";
-import { FavoriteList } from "./FavoriteList";
-import { LogList } from "./LogList";
-import { CompareTab } from "./CompareTab";
-import { HistoryTab } from "./HistoryTab";
 
 const tabs = [
   { value: "history", label: "History" },
