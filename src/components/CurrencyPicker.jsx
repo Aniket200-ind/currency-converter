@@ -130,7 +130,7 @@ export const CurrencyPicker = ({ type }) => {
 
       {/* Dropdown */}
       {isOpen && (
-        <div className="absolute top-full right-0 mt-2 bg-neutral-800 border border-neutral-700 rounded-md p-2 sm:min-w-80 z-50 shadow-xl">
+        <div className="absolute top-full right-0 mt-2 bg-neutral-800 border border-neutral-600/50 rounded-md p-2 sm:min-w-80 z-50 shadow-xl">
           <div className="relative mb-2">
             <img
               src="/icon-search.svg"
