@@ -10,6 +10,8 @@ import {
   format,
 } from "date-fns";
 
+import { formatInTimeZone } from "date-fns-tz";
+
 const LOCALE = "en-US";
 
 const AMOUNT_FMT = new Intl.NumberFormat(LOCALE, {
@@ -82,8 +84,7 @@ export function formatTime(timestamp) {
       : format(date, "d MMM yyyy");
   }
 
-  if(seconds <= 1) 
-    return "1 S";
+  if (seconds <= 1) return "1 S";
 
   if (seconds < 60 && seconds > 1) {
     return `${seconds} S`;
@@ -106,4 +107,18 @@ export function formatTime(timestamp) {
 
   // different year
   return format(date, "d MMM yyyy");
+}
+
+export function formatDateTick(iso) {
+  return format(new Date(iso), "MMM d");
+}
+
+export function formatTooltipDate(iso) {
+  return format(new Date(iso), "EEE, MMM d, yyyy");
+}
+
+export function formatHeaderTimestamp(iso) {
+  if (!iso) return '—';
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  return formatInTimeZone(new Date(iso), tz, "MMM d zzz").toUpperCase();
 }
