@@ -56,8 +56,8 @@ export const HistoryTab = () => {
   return (
     <section className="mt-4 space-y-5">
       {/* Card grid */}
-      <div className="grid grid-cols-4 gap-y-5 gap-x-2 sm:gap-x-4 sm:grid-cols-6">
-        <div className="col-span-2 sm:col-span-1 bg-neutral-800 rounded-xl w-full py-2 px-6 border border-neutral-700 flex flex-col justify-center items-start gap-2">
+      <div className="grid grid-cols-4 gap-y-5 gap-x-2 lg:gap-x-4 lg:grid-cols-6">
+        <div className="col-span-2 lg:col-span-1 bg-neutral-800 rounded-xl w-full py-2 px-6 border border-neutral-700 flex flex-col justify-center items-start gap-2">
           <h2 className="uppercase text-sm text-neutral-500 tracking-wider">
             Open
           </h2>
@@ -65,7 +65,7 @@ export const HistoryTab = () => {
             {open.toFixed(4)}
           </p>
         </div>
-        <div className="col-span-2 sm:col-span-1 bg-neutral-800 rounded-xl w-full py-2 px-6 border border-neutral-700 flex flex-col justify-center items-start gap-2">
+        <div className="col-span-2 lg:col-span-1 bg-neutral-800 rounded-xl w-full py-2 px-6 border border-neutral-700 flex flex-col justify-center items-start gap-2">
           <h2 className="uppercase text-sm text-neutral-500 tracking-wider">
             Last
           </h2>
@@ -73,7 +73,7 @@ export const HistoryTab = () => {
             {last.toFixed(4)}
           </p>
         </div>
-        <div className="col-span-2 sm:col-span-1 bg-neutral-800 rounded-xl w-full py-2 px-6 border border-neutral-700 flex flex-col justify-center items-start gap-2">
+        <div className="col-span-2 lg:col-span-1 bg-neutral-800 rounded-xl w-full py-2 px-6 border border-neutral-700 flex flex-col justify-center items-start gap-2">
           <h2 className="uppercase text-sm text-neutral-500 tracking-wider">
             Change
           </h2>
@@ -89,7 +89,7 @@ export const HistoryTab = () => {
             {change.toFixed(4)}
           </p>
         </div>
-        <div className="col-span-2 sm:col-span-1 bg-neutral-800 rounded-xl w-full py-2 px-3 border border-neutral-700 flex flex-col justify-center items-start gap-2">
+        <div className="col-span-2 lg:col-span-1 bg-neutral-800 rounded-xl w-full py-2 px-3 border border-neutral-700 flex flex-col justify-center items-start gap-2">
           <h2 className="uppercase text-sm text-neutral-500 tracking-wider">
             % Change
           </h2>
@@ -106,7 +106,7 @@ export const HistoryTab = () => {
             {percentageChange.toFixed(2)}%
           </p>
         </div>
-        <div className="col-span-4 sm:col-span-2 flex sm:items-end sm:justify-end">
+        <div className="col-span-4 lg:col-span-2 flex lg:items-end lg:justify-end">
           <DateRangePicker
             periods={["1d", "1w", "1m", "3m", "1y", "5y"]}
             onChange={setDateRange}
