@@ -2,7 +2,7 @@
 
 import { calculateHistoryStats } from "@/lib/calculateHistoricalData";
 import { useCurrencyStore } from "@/store/useCurrencyStore";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { HistoryTabSkeleton } from "./HistoryTabSkeleton";
 import DateRangePicker from "./DateRangePicker";
 import HistoryChart from "./HistoryChart";
@@ -29,8 +29,12 @@ export const HistoryTab = () => {
 
   const [dateRange, setDateRange] = useState("1m");
 
-  const { open, last, change, percentageChange, sortedData } =
-    calculateHistoryStats(historyData);
+  const historyStats = useMemo(
+    () => calculateHistoryStats(historyData),
+    [historyData],
+  );
+
+  const { open, last, change, percentageChange, sortedData } = historyStats;
 
   useEffect(() => {
     fetchHistoryRates(fromCurrency, toCurrency, dateRange);

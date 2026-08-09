@@ -11,6 +11,7 @@ import {
 } from "recharts";
 import { ChartTooltip } from "./Tooltip";
 import { formatDateTick, formatHeaderTimestamp } from "@/lib/format";
+import { memo } from "react";
 
 const GRID = "rgb(61, 61, 61)";
 const TICK = {
@@ -19,7 +20,12 @@ const TICK = {
   fill: "rgb(157, 157, 157)",
 };
 
-export default function HistoryChart({ data, fromCurrency, toCurrency, last }) {
+const HistoryChart = memo(function HistoryChart({
+  data,
+  fromCurrency,
+  toCurrency,
+  last,
+}) {
   return (
     <div
       tabIndex={0}
@@ -94,4 +100,6 @@ export default function HistoryChart({ data, fromCurrency, toCurrency, last }) {
       </ResponsiveContainer>
     </div>
   );
-}
+});
+
+export default HistoryChart;
