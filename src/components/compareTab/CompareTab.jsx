@@ -4,6 +4,7 @@ import { getCompareCurrencies } from "@/lib/compareCurrencies";
 import { useCurrencyStore } from "@/store/useCurrencyStore";
 import { useEffect } from "react";
 import CompareListItem from "./CompareTabList";
+import { useShallow } from "zustand/react/shallow";
 
 export const CompareTab = () => {
   const {
@@ -15,7 +16,18 @@ export const CompareTab = () => {
     favorites,
     isCompareLoading,
     toggleFavoritePair,
-  } = useCurrencyStore();
+  } = useCurrencyStore(
+    useShallow((state) => ({
+      fromCurrency: state.fromCurrency,
+      amount: state.amount,
+      compareRates: state.compareRates,
+      fetchCompareRates: state.fetchCompareRates,
+      currencies: state.currencies,
+      favorites: state.favorites,
+      isCompareLoading: state.isCompareLoading,
+      toggleFavoritePair: state.toggleFavoritePair,
+    })),
+  );
 
   const compareCurrencies = getCompareCurrencies(fromCurrency);
   const compareCurrenciesLength = compareCurrencies.length;

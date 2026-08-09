@@ -2,6 +2,7 @@
 
 import { useCurrencyStore } from "@/store/useCurrencyStore";
 import FavoriteListItem from "./favoriteListItem";
+import { useShallow } from "zustand/react/shallow";
 
 export const FavoriteList = () => {
   const {
@@ -9,7 +10,14 @@ export const FavoriteList = () => {
     favoriteRates,
     isFavoriteRatesLoading,
     removeFavoritePair,
-  } = useCurrencyStore();
+  } = useCurrencyStore(
+    useShallow((state) => ({
+      favorites: state.favorites,
+      favoriteRates: state.favoriteRates,
+      isFavoriteRatesLoading: state.isFavoriteRatesLoading,
+      removeFavoritePair: state.removeFavoritePair,
+    })),
+  );
 
   const favoritesCount = favorites.length;
   return favoritesCount === 0 ? (

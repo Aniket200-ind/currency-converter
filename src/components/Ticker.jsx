@@ -3,7 +3,9 @@
 import { useCurrencyStore } from "../store/useCurrencyStore";
 
 function Ticker() {
-  const { tickerData, isTickerLoading, tickerError } = useCurrencyStore();
+  const tickerData = useCurrencyStore((state) => state.tickerData);
+  const isTickerLoading = useCurrencyStore((state) => state.isTickerLoading);
+  const tickerError = useCurrencyStore((state) => state.tickerError);
 
   return (
     <aside aria-label="Live currency rates ticker" className="flex">

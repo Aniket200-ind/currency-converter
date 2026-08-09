@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { HistoryTabSkeleton } from "./HistoryTabSkeleton";
 import DateRangePicker from "./DateRangePicker";
 import HistoryChart from "./HistoryChart";
+import { useShallow } from "zustand/react/shallow";
 
 export const HistoryTab = () => {
   const {
@@ -15,7 +16,16 @@ export const HistoryTab = () => {
     fromCurrency,
     toCurrency,
     fetchHistoryRates,
-  } = useCurrencyStore();
+  } = useCurrencyStore(
+    useShallow((state) => ({
+      historyData: state.historyData,
+      isHistoryDataLoading: state.isHistoryDataLoading,
+      historyDataError: state.historyDataError,
+      fromCurrency: state.fromCurrency,
+      toCurrency: state.toCurrency,
+      fetchHistoryRates: state.fetchHistoryRates,
+    })),
+  );
 
   const [dateRange, setDateRange] = useState("1m");
 

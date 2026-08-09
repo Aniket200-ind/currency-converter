@@ -4,9 +4,16 @@ import { downloadLogsAsCsv } from "@/lib/csvConverter";
 import { formatTime } from "@/lib/format";
 import { useCurrencyStore } from "@/store/useCurrencyStore";
 import toast from "react-hot-toast";
+import { useShallow } from "zustand/react/shallow";
 
 export const LogList = () => {
-  const { conversionLog, clearLog, deleteLogEntry } = useCurrencyStore();
+  const { conversionLog, clearLog, deleteLogEntry } = useCurrencyStore(
+    useShallow((state) => ({
+      conversionLog: state.conversionLog,
+      clearLog: state.clearLog,
+      deleteLogEntry: state.deleteLogEntry,
+    })),
+  );
   const logCount = conversionLog.length;
 
   const handleCsvDownload = () => {

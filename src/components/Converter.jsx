@@ -4,6 +4,9 @@ import { useCurrencyStore } from "../store/useCurrencyStore";
 import { formatAmount, formatEditableAmount, formatRate } from "../lib/format";
 import { CurrencyPicker } from "./CurrencyPicker";
 import toast from "react-hot-toast";
+import { useShallow } from "zustand/react/shallow";
+
+useShallow;
 
 export const Converter = () => {
   const sendId = useId();
@@ -23,7 +26,21 @@ export const Converter = () => {
     swapCurrency,
     toggleFavoritePair,
     toCurrency,
-  } = useCurrencyStore();
+  } = useCurrencyStore(
+    useShallow((state) => ({
+      amount: state.amount,
+      fromCurrency: state.fromCurrency,
+      favorites: state.favorites,
+      isConverting: state.isConverting,
+      logConversion: state.logConversion,
+      rate: state.rate,
+      receiveAmount: state.receiveAmount,
+      setAmount: state.setAmount,
+      swapCurrency: state.swapCurrency,
+      toggleFavoritePair: state.toggleFavoritePair,
+      toCurrency: state.toCurrency,
+    })),
+  );
 
   const displayAmount =
     editing || !Number.isFinite(Number(amount))
@@ -72,7 +89,6 @@ export const Converter = () => {
         aria-label="Currency converter"
         className="bg-neutral-800 px-4 rounded-xl"
       >
-
         <div className="flex flex-col sm:flex-row items-center gap-3 pt-5">
           <Field label="Send" htmlFor={sendId} className="w-full">
             <input

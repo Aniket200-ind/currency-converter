@@ -4,6 +4,7 @@ import { useMemo, useState, useRef, useEffect } from "react";
 import { POPULAR_CURRENCY_CODES, FLAG_MAP } from "../constants/flag";
 import displayFlag from "../lib/currencyFlag";
 import { useCurrencyStore } from "../store/useCurrencyStore";
+import { useShallow } from "zustand/react/shallow";
 
 export const CurrencyPicker = ({ type }) => {
   const {
@@ -12,7 +13,15 @@ export const CurrencyPicker = ({ type }) => {
     toCurrency,
     setFromCurrency,
     setToCurrency,
-  } = useCurrencyStore();
+  } = useCurrencyStore(
+    useShallow((state) => ({
+      currencies: state.currencies,
+      fromCurrency: state.fromCurrency,
+      toCurrency: state.toCurrency,
+      setFromCurrency: state.setFromCurrency,
+      setToCurrency: state.setToCurrency,
+    })),
+  );
 
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
