@@ -1,7 +1,7 @@
 //! src/components/FavoriteList.jsx
 
 import { useCurrencyStore } from "@/store/useCurrencyStore";
-import FavoriteListItem from "./favoriteListItem";
+import FavoriteListItem from "@/components/favoriteList/FavoriteListItem";
 import { useShallow } from "zustand/react/shallow";
 
 export const FavoriteList = () => {
